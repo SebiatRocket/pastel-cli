@@ -1,0 +1,30 @@
+{
+  "name": "pastel-cli",
+  "version": "0.1.0",
+  "description": "Tiny CLI for AI agents to list, inspect, and resolve Pastel design-review comments.",
+  "type": "module",
+  "bin": {
+    "pastel": "./bin/pastel.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "pastel",
+    "design-review",
+    "annotations",
+    "cli",
+    "ai-tooling"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}
