@@ -74,10 +74,11 @@ async function cmdList(positional, flags) {
   const format = flags.format || 'json';
 
   log.info(`Fetching ${normalizeShareUrl(share)} …`);
-  const { canvas, annotations } = await fetchCanvas(share);
+  const { canvas, annotations, replies } = await fetchCanvas(share);
+  const linkSlug = canvas?.linkSlug || canvas?.slug || null;
 
   const rows = annotations
-    .map(normalizeAnnotation)
+    .map((a) => normalizeAnnotation(a, { replies, linkSlug }))
     .filter((a) => (wantStatus === 'all' ? true : a.status === wantStatus))
     .filter((a) => (pathFilter ? a.page === pathFilter : true))
     .sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
@@ -92,7 +93,7 @@ async function cmdList(positional, flags) {
   }
   emit({
     ok: true,
-    canvas: canvas ? { name: canvas.name, slug: canvas.slug || canvas.linkSlug } : null,
+    canvas: canvas ? { name: canvas.name, slug: canvas.linkSlug || canvas.slug } : null,
     filter: { status: wantStatus, path: pathFilter },
     count: rows.length,
     results: rows,
@@ -105,8 +106,9 @@ async function cmdShow(positional, flags) {
   if (!share) fail('Missing share URL.');
   if (!ref) fail('Missing comment reference (number or id).');
 
-  const { annotations } = await fetchCanvas(share);
-  const all = annotations.map(normalizeAnnotation);
+  const { annotations, replies, canvas } = await fetchCanvas(share);
+  const linkSlug = canvas?.linkSlug || canvas?.slug || null;
+  const all = annotations.map((a) => normalizeAnnotation(a, { replies, linkSlug }));
 
   // Try by number first, then by id. The number is the human-visible
   // counter in the Pastel UI (e.g. "#48"); the id is the long DB id.
@@ -178,8 +180,9 @@ async function cmdCanvas(positional, flags) {
   const share = positional[0] || flags.share || envShare();
   if (!share) fail('Missing share URL.');
 
-  const { canvas, annotations } = await fetchCanvas(share);
-  const rows = annotations.map(normalizeAnnotation);
+  const { canvas, annotations, replies } = await fetchCanvas(share);
+  const linkSlug = canvas?.linkSlug || canvas?.slug || null;
+  const rows = annotations.map((a) => normalizeAnnotation(a, { replies, linkSlug }));
   const byStatus = bucket(rows, 'status');
   const byPage = bucket(rows, 'page');
   const byUser = bucket(rows, 'user');
@@ -189,7 +192,7 @@ async function cmdCanvas(positional, flags) {
     canvas: canvas
       ? {
           name: canvas.name,
-          slug: canvas.slug || canvas.linkSlug,
+          slug: canvas.linkSlug || canvas.slug,
           createdAt: canvas.createdAt,
         }
       : null,

@@ -27,24 +27,28 @@ test('normalizeShareUrl: rejects garbage', () => {
 });
 
 test('normalizeAnnotation: flattens Pastel payload', () => {
-  const flat = normalizeAnnotation({
-    number: 48,
-    id: 11485626,
-    path: '/extracurriculars',
-    status: 'active',
-    user: { displayName: 'Eric Rapps' },
-    targetTagName: 'DIV',
-    targetSelector: 'section > div',
-    targetFallbackSelector: '.foo',
-    comment: 'hi',
-    labels: [{ name: 'design' }],
-    screenshotUrl: 'https://x/y.jpg',
-    createdAt: '2026-04-29T01:25:14.578Z',
-    canvas: { linkSlug: 'abc12345' },
-  });
+  const flat = normalizeAnnotation(
+    {
+      number: 48,
+      id: 11485626,
+      path: '/extracurriculars',
+      status: 'active',
+      userName: 'Eric Rapps',
+      targetSelector: 'section > div',
+      fallbackTargetSelector: '.foo',
+      comment: 'hi',
+      Labels: [{ name: 'design' }],
+      screenshotUrl: 'https://x/y.jpg',
+      createdAt: '2026-04-29T01:25:14.578Z',
+      metadata: { element: { tagName: 'DIV' } },
+    },
+    { linkSlug: 'abc12345' },
+  );
   assert.equal(flat.number, 48);
   assert.equal(flat.id, 11485626);
   assert.equal(flat.user, 'Eric Rapps');
+  assert.equal(flat.tagName, 'DIV');
+  assert.equal(flat.selector, 'section > div');
   assert.deepEqual(flat.labels, ['design']);
   assert.equal(
     flat.commentUrl,
