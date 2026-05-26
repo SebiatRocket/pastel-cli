@@ -12,13 +12,13 @@ Tiny Node CLI for getting, reviewing, and resolving [Pastel](https://usepastel.c
 Run anywhere via npx once you've pushed this to a Git remote:
 
 ```sh
-npx github:<your-username>/pastel-cli list <share-url>
+npx github:SebiatRocket/pastel-cli list <share-url>
 ```
 
 Or clone + link for local development:
 
 ```sh
-git clone https://github.com/<your-username>/pastel-cli ~/code/pastel-cli
+git clone https://github.com/SebiatRocket/pastel-cli ~/code/pastel-cli
 cd ~/code/pastel-cli
 npm link            # makes `pastel` available globally
 pastel help
@@ -133,7 +133,7 @@ jobs:
         with: { fetch-depth: 20 }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npx -y github:<your-username>/pastel-cli resolve-from-commits \
+      - run: npx -y github:SebiatRocket/pastel-cli resolve-from-commits \
               --range=${{ github.event.before }}..${{ github.sha }} \
               --auth=cookie
         env:
